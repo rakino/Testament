@@ -908,6 +908,16 @@ Generate passwordless ECC key:
   (service ros:home-noctalia-service-type)
 #+end_src
 
+*** pipewire
+#+begin_src scheme :noweb-ref package-spec
+  "helvum"
+#+end_src
+
+#+begin_src scheme :noweb-ref home-service
+  (service home-dbus-service-type)
+  (service home-pipewire-service-type)
+#+end_src
+
 *** xdg-desktop-portal
 #+begin_src scheme :noweb-ref package-spec
   "gcr@3"
@@ -924,11 +934,6 @@ Generate passwordless ECC key:
   org.freedesktop.impl.portal.FileChooser=gtk;
   org.freedesktop.impl.portal.Notification=gtk;
   org.freedesktop.impl.portal.Secret=gnome-keyring;
-#+end_src
-
-#+begin_src scheme :noweb-ref home-service
-  (service home-dbus-service-type)
-  (service home-pipewire-service-type)
 #+end_src
 
 https://wiki.gnome.org/Projects(2f)GnomeKeyring(2f)Pam.html
