@@ -1237,6 +1237,7 @@ See [[file:shared/emacs.org][shared/emacs.org]].
                        (tags '(+archive -unread -inbox -new)))
                       (rule
                        (query "tag:archive AND NOT folder:local/Archive")
+                       (tags '(-inbox))
                        (move-to "local/Archive"))
 
                       (rule
@@ -1244,6 +1245,7 @@ See [[file:shared/emacs.org][shared/emacs.org]].
                        (tags '(+billing -inbox -new)))
                       (rule
                        (query "tag:billing AND NOT folder:local/Billing")
+                       (tags '(-inbox))
                        (move-to "local/Billing"))
 
                       (rule
@@ -1251,6 +1253,7 @@ See [[file:shared/emacs.org][shared/emacs.org]].
                        (tags '(+draft -unread -inbox -new)))
                       (rule
                        (query "tag:draft AND NOT folder:local/Drafts")
+                       (tags '(-inbox))
                        (move-to "local/Drafts"))
 
                       (rule
@@ -1261,6 +1264,7 @@ See [[file:shared/emacs.org][shared/emacs.org]].
                        (tags '(+inbox)))
                       (rule
                        (query "tag:spam AND NOT folder:imap/Junk")
+                       (tags '(-inbox))
                        (move-to "imap/Junk"))
 
                       ;; forges
@@ -1278,6 +1282,7 @@ See [[file:shared/emacs.org][shared/emacs.org]].
                        (tags '(-new)))
                       (rule
                        (query "tag:forges/codeberg AND NOT folder:forges/codeberg")
+                       (tags '(-inbox))
                        (move-to "forges/codeberg"))
 
                       (rule
@@ -1285,6 +1290,7 @@ See [[file:shared/emacs.org][shared/emacs.org]].
                        (tags '(+notifications +forges +forges/gitlab -inbox)))
                       (rule
                        (query "tag:forges/gitlab AND NOT folder:forges/gitlab")
+                       (tags '(-inbox))
                        (move-to "forges/gitlab"))
 
                       ;; mailing lists
