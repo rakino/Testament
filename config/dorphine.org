@@ -50,7 +50,8 @@
              %base-user-accounts))
      (packages
       (append (specifications->packages
-               '("digikam"
+               '("ardour"
+                 "digikam"
                  "firefox"
                  "gimp"
                  "imv"
@@ -916,6 +917,18 @@ Generate passwordless ECC key:
 #+begin_src scheme :noweb-ref home-service
   (service home-dbus-service-type)
   (service home-pipewire-service-type)
+
+  (simple-service 'pipewire-jack home-environment-variables-service-type
+    `(("LD_LIBRARY_PATH" . ,(file-append pipewire "/lib/pipewire-0.3/jack${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH:"))))
+
+  (simple-service 'pipewire-low-latency home-xdg-configuration-files-service-type
+    `(("pipewire/pipewire.conf.d/low-latency.conf"
+       ,(ros:json-file "pipewire-low-latency.json"
+          '(("context.properties"
+             . (("default.clock.rate" . 48000)
+                ("default.clock.quantum" . 128)
+                ("default.clock.min-quantum" . 32)
+                ("default.clock.max-quantum" . 512))))))))
 #+end_src
 
 *** xdg-desktop-portal
