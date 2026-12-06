@@ -2,7 +2,6 @@
 ;;; Copyright © 2026 Hilton Chain <hako@ultrarare.space>
 
 (use-modules (srfi srfi-19)
-             (guix channels)
              (guix packages)
              (guix scripts pull)
              (nonguix)
@@ -93,14 +92,6 @@
 
           (modify-services (operating-system-user-services %installation-os)
             (delete (@@ (gnu system install) configuration-template-service-type))
-            (delete gc-root-service-type)
-            (guix-service-type
-             config => (guix-configuration
-                         (inherit config)
-                         ;; NOTE: `guix-for-channels' is very slow, use it for
-                         ;; the installation image only.
-                         (guix (guix-for-channels
-                                (append %default-channels
-                                        %nonguix-channels))))))))
+            (delete gc-root-service-type))))
 
   (privileged-programs %default-privileged-programs))
