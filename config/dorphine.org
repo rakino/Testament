@@ -1059,7 +1059,7 @@ Generate passwordless ECC key:
   }
 
   #tray {
-      background-color: black;
+      background-color: @subtle;
   }
   #tray menu {
       background-color: @overlay;
