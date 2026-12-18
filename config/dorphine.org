@@ -1123,8 +1123,8 @@ Generate passwordless ECC key:
             #~(lambda args
                 ((make-forkexec-constructor
                   (list #$(file-append wlsunset "/bin/wlsunset")
-                        "-S" "19:30"
-                        "-s" "07:30")
+                        "-S" "07:30"     ;sunrise
+                        "-s" "19:30")    ;sunset
                   ;; Inherit graphical session environment.
                   #:environment-variables (environ))
                  args)))
