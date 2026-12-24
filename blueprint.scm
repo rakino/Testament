@@ -46,7 +46,7 @@
       ($ `("guix" ,@args))
       ($ `("guix" "time-machine" ,%substitute-urls
            "-C" ,@(if use-guix-fork?
-                      '("channels-fork.lock" "--disable-authentication")
+                      '("channels-fork.lock" "--disable-authentication" "--unsafe-channel-evaluation")
                       (list channels))
            "--" ,@args))))
 
